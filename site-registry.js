@@ -12,6 +12,7 @@ export const navigationItems = [
   { name: "Portfolio", label: "Logo, UI & UX design", href: "/portfolio/", state: "live" },
   { name: "Lab", label: "Experimenten en prototypes", href: "/lab/", state: "live" },
   { name: "Recipes", label: "Ontdek onze recepten", href: "https://recipes.dewilvis.be/", state: "live" },
+  { name: "Boodschappen", label: "Onze boodschappenlijst", href: "https://boodschappen.dewilvis.be/", state: "private" },
   { name: "Instagram Saver", label: "Je bewaarde ideeën", href: "https://saver.dewilvis.be/", state: "private" },
   { name: "Private", label: "Recepten, bewaarde ideeën en drankbeheer", href: "/private.html", state: "private" },
 ];
