@@ -84,6 +84,14 @@ test('variant flag controls markers and legends across availability and categori
   assert.ok((await group('zero')).items.some(([name]) => name === sample.name));
   await update({available:false});
 });
+test('navigation code and install icons are public before login', async () => {
+ for (const path of ['/appearance.js','/appearance-ui.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/apple-touch-icon.png']) {
+  const response = await runtime.dispatchFetch(origin + path);
+  assert.equal(response.status, 200, path);
+  await response.arrayBuffer();
+ }
+});
+
 test('canonical HTML routes stay public after Workers Assets redirects', async () => {
   for (const path of ['/drinks', '/drinks.html', '/private', '/private.html']) {
     const response = await request(path, {cookie:''});

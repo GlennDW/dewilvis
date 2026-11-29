@@ -4,9 +4,11 @@ const root = new URL('../../', import.meta.url);
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 // Explicit allowlist: never publish source, configuration, database files or tests.
-for (const file of ['drinks.html', 'private.html', 'private.js', 'app.js', 'site-registry.js', 'styles.css', 'DeWilVis-drinks.png', 'favicon.ico']) {
+for (const file of ['drinks.html', 'private.html', 'private.js', 'app.js', 'appearance.js', 'appearance-ui.js', 'site-registry.js', 'styles.css', 'DeWilVis-drinks.png', 'favicon.ico']) {
   await cp(new URL(file, root), new URL(file, output));
 }
+await cp(new URL('icons/', root), new URL('icons/', output), { recursive: true });
+await cp(new URL('../public/manifest.webmanifest', import.meta.url), new URL('manifest.webmanifest', output));
 await mkdir(new URL('ClearBG/', output));
 for (const file of ['DeWilVis-whale-blue.png', 'DeWilVis-whale-white.png']) {
   await cp(new URL(`ClearBG/${file}`, root), new URL(`ClearBG/${file}`, output));

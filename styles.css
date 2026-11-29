@@ -347,3 +347,36 @@ body.menu-open { overflow: hidden; }
 @media(prefers-reduced-motion: reduce) { .private-card { transition: none; } .private-card:hover { transform: none; } }
 
 #deviskar { scroll-margin-top: 110px; }
+
+/* House appearance controls and dark surfaces. Accent cards keep their dark ink. */
+.house-appearance{padding:2rem clamp(1.1rem,3vw,2.5rem) 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;font-weight:700}
+.house-appearance>div{display:flex;gap:.2rem;padding:.25rem;border-radius:999px;background:rgba(8,47,74,.08)}
+.house-appearance button{min-height:2.6rem;border:0;border-radius:999px;padding:.5rem .8rem;background:transparent;color:inherit;cursor:pointer}
+.house-appearance button[aria-pressed=true]{background:#082f4a;color:#fffdfa}
+html[data-theme=dark]{color-scheme:dark;--ink:#f6f3ed;--ink-deep:#fffdfa;--paper:#102a3a;--paper-warm:#1d3a4a;--white:#213e4d;--line:rgba(246,243,237,.24);--text-muted:#d3e0e5;--feedback-error:#ffb8bd;--shadow:0 24px 80px rgba(0,0,0,.3)}
+html[data-theme=dark] .glass-nav,html[data-theme=dark] .menu-overlay-panel{background:rgba(16,42,58,.94);color:#f6f3ed;border-color:rgba(255,255,255,.2)}
+html[data-theme=dark] .menu-overlay{background:rgba(3,20,31,.78)}
+html[data-theme=dark] .menu-toggle,html[data-theme=dark] .overlay-account{background:#284b5d;color:#f6f3ed}
+html[data-theme=dark] .menu-close,html[data-theme=dark] .nav-cta,html[data-theme=dark] .button-primary,html[data-theme=dark] .house-appearance button[aria-pressed=true]{background:#f2bbc2;color:#082f4a;border-color:#f2bbc2}
+html[data-theme=dark] .overlay-nav>.eyebrow,html[data-theme=dark] .overlay-number,html[data-theme=dark] .overlay-foot,html[data-theme=dark] .section-heading>p,html[data-theme=dark] .subsite-hero-copy>p:not(.eyebrow),html[data-theme=dark] .portfolio-intro p,html[data-theme=dark] .project-meta p,html[data-theme=dark] .project-meta span,html[data-theme=dark] .site-footer{color:#d3e0e5}
+html[data-theme=dark] .house-appearance>div{background:rgba(255,255,255,.1)}
+html[data-theme=dark] .site-card,html[data-theme=dark] .menu-feature,html[data-theme=dark] .work-door-deviskar,html[data-theme=dark] .private-card,html[data-theme=dark] .portfolio-process,html[data-theme=dark] .menu-note{color:#082f4a}
+html[data-theme=dark] .statement,html[data-theme=dark] .closing,html[data-theme=dark] .subsite-cta,html[data-theme=dark] .work-door-portfolio{background:#213e4d;color:#f6f3ed}
+html[data-theme=dark] .private-login input{background:#f8f4eb;color:#082f4a}
+html[data-theme=dark] .deviskar-page{background:#102a3a}
+html[data-theme=dark] .menu-page{background:#102a3a;color:#f6f3ed}
+html[data-theme=dark] .menu-page .glass-nav{color:#f6f3ed}
+html[data-theme=dark] .menu-page .nav-cta,html[data-theme=dark] .filter-chip[aria-pressed=true]{color:#082f4a}
+@media(max-width:600px){.house-appearance{align-items:flex-start;flex-direction:column}.house-appearance button{padding-inline:.7rem}input,select,textarea{font-size:16px}}
+html[data-theme=dark] .hero-lede,html[data-theme=dark] .service-card p,html[data-theme=dark] .deviskar-facts span{color:#d3e0e5}
+html[data-theme=dark] .site-header .brand img,html[data-theme=dark] .overlay-brand img,html[data-theme=dark] .site-footer .brand img{filter:brightness(0) invert(1)}
+html[data-theme=dark] .hero-glass p{color:#082f4a}
+
+html[data-theme=dark] .lab-project{color:#082f4a}
+
+/* One monochrome icon opens the native appearance chooser. */
+.dw-appearance-trigger{display:inline-grid;place-items:center;flex:0 0 auto;width:2.8rem;height:2.8rem;min-width:2.8rem;padding:0;border:1px solid var(--line);border-radius:50%;background:rgba(255,255,255,.45);color:inherit;cursor:pointer}
+.dw-appearance-trigger svg,.dw-appearance-dialog svg{width:1.2rem;height:1.2rem;display:block}
+.dw-appearance-dialog{position:fixed;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(25rem,calc(100% - 2rem));max-width:none;max-height:calc(100dvh - 2rem);height:auto;margin:0;padding:0;overflow:auto;border:1px solid var(--line);border-radius:1.5rem;background:#fffdfa;color:#082f4a;box-shadow:0 24px 80px rgba(3,37,59,.3)}
+.dw-appearance-dialog::backdrop{background:rgba(3,20,31,.6);backdrop-filter:blur(8px)}.dw-appearance-body{padding:1.25rem}.dw-appearance-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}.dw-appearance-head h2{margin:0;font:700 1.35rem/1.2 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em}.dw-appearance-close{width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:#eee7da;color:#082f4a;font-size:1.6rem;line-height:1}.dw-appearance-body p{margin:.6rem 0 1rem;color:#526573;font-size:.9rem;line-height:1.5}.dw-appearance-body [role=radiogroup]{display:grid;gap:.35rem}.dw-appearance-body [role=radio]{display:flex;align-items:center;gap:.8rem;min-height:3.25rem;padding:.7rem .9rem;border:1px solid transparent;border-radius:.8rem;background:transparent;color:inherit;text-align:left;font:600 1rem ui-sans-serif,system-ui,sans-serif}.dw-appearance-body [role=radio][aria-checked=true]{background:#f2bbc2;color:#082f4a}.dw-appearance-check{margin-left:auto;visibility:hidden}.dw-appearance-body [aria-checked=true] .dw-appearance-check{visibility:visible}
+html[data-theme=dark] .dw-appearance-trigger{background:#284b5d;color:#f6f3ed;border-color:rgba(255,255,255,.3)}html[data-theme=dark] .dw-appearance-dialog{background:#213e4d;color:#f6f3ed;border-color:rgba(255,255,255,.25)}html[data-theme=dark] .dw-appearance-body p{color:#d3e0e5}html[data-theme=dark] .dw-appearance-close{background:#284b5d;color:#f6f3ed}

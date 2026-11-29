@@ -1,4 +1,6 @@
-import { sites, navigationItems } from "./site-registry.js";
+import { sites, navigationItems, signedInNavigationItems } from "./site-registry.js";
+import { applyAppearance } from "./appearance.js";
+import { mountAppearance } from "./appearance-ui.js";
 
 const escapeHtml = (value) => String(value).replace(/[&<>'"]/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;",
@@ -46,15 +48,7 @@ if (menuToggle) {
       <nav class="overlay-nav shell" aria-label="Alle plekken" id="menu-overlay-title">
         <p class="eyebrow">Alle plekken</p>
         <ol>
-          ${navigationItems.map((item, index) => `
-            <li>
-              <a href="${item.href}" data-overlay-link>
-                <span class="overlay-number">${String(index + 1).padStart(2, "0")}</span>
-                <span class="overlay-name">${escapeHtml(item.name)}</span>
-                ${item.state === "private" ? `<span class="overlay-lock"><span class="sr-only">Privé</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>` : item.state !== "live" ? `<span class="overlay-state">Binnenkort</span>` : `<span class="overlay-arrow" aria-hidden="true">↗</span>`}
-              </a>
-            </li>
-          `).join("")}
+
         </ol>
       </nav>
       <p class="overlay-foot shell">Home of De WilVis · Gent, België</p>
@@ -62,33 +56,58 @@ if (menuToggle) {
     </div>
   `;
   document.body.append(overlay);
+  applyAppearance();
+  const actions = overlay.querySelector('.overlay-actions');
+  mountAppearance(actions, actions.firstElementChild);
+
+  const menuItems = overlay.querySelector(".overlay-nav ol");
+  const renderHouseLinks = (signedIn) => {
+    menuItems.innerHTML = (signedIn ? signedInNavigationItems : navigationItems).map((item, index) => `
+      <li><a href="${escapeHtml(item.href)}" data-overlay-link>
+        <span class="overlay-number">${String(index + 1).padStart(2, "0")}</span>
+        <span class="overlay-name">${escapeHtml(item.name)}</span>
+        <span class="overlay-arrow" aria-hidden="true">↗</span>
+      </a></li>`).join("");
+  };
+  const refreshHouseSession = async () => {
+    try {
+      const response = await fetch("https://drinks.dewilvis.be/api/me", {
+        credentials: "include", cache: "no-store", signal: AbortSignal.timeout(10000),
+      });
+      renderHouseLinks(response.ok);
+    } catch { renderHouseLinks(false); }
+  };
+  renderHouseLinks(false);
+  refreshHouseSession();
+  window.addEventListener("dewilvis-session-change", refreshHouseSession);
+  window.addEventListener("pageshow", refreshHouseSession);
 
   const closeButton = overlay.querySelector("[data-menu-close]");
   let previouslyFocused = null;
-  let openedAt = 0;
+  let openingFrame = null;
 
   const setMenu = (open) => {
     menuToggle.setAttribute("aria-expanded", String(open));
     overlay.hidden = !open;
     document.body.classList.toggle("menu-open", open);
     if (open) {
-      openedAt = Date.now();
       previouslyFocused = document.activeElement;
-      requestAnimationFrame(() => {
+      openingFrame = requestAnimationFrame(() => {
+        openingFrame = null;
         overlay.classList.add("is-open");
         closeButton.focus();
       });
     } else {
+      if (openingFrame !== null) cancelAnimationFrame(openingFrame);
+      openingFrame = null;
       overlay.classList.remove("is-open");
       previouslyFocused?.focus();
     }
   };
 
   menuToggle.addEventListener("click", () => setMenu(true));
-  closeButton.addEventListener("click", () => {
-    if (Date.now() - openedAt > 450) setMenu(false);
-  });
-  overlay.querySelectorAll("[data-overlay-link]").forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  closeButton.addEventListener("click", () => setMenu(false));
+  overlay.addEventListener("click", (event) => { if (event.target.closest("[data-overlay-link]")) setMenu(false); });
   overlay.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setMenu(false);
     if (event.key !== "Tab") return;
@@ -218,3 +237,5 @@ if (backToTop) {
   updateBackToTop();
   window.addEventListener("scroll", updateBackToTop, { passive: true });
 }
+
+if (location.hostname === "dewilvis.be" && "serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});

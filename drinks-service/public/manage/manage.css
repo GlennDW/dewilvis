@@ -55,3 +55,6 @@ dialog::backdrop { background: #082f4a80; backdrop-filter: blur(4px); }
 @media(max-width: 700px) { .manage-filters { grid-template-columns: 1fr; } .manage-toolbar { align-items: flex-start; flex-wrap: wrap; } .manage-panel, dialog { padding: 24px; } }
 @media(max-width: 380px) { .manage-row { padding: 18px; } .manage-card-footer { flex-wrap: wrap; } .manage-state { font-size: .75rem; padding-inline: 10px; } }
 @media(prefers-reduced-motion: reduce) { .availability-switch, .availability-switch::before { transition: none; } }
+
+html[data-theme=dark] .manage-panel{background:#213e4d;color:#f6f3ed;border-color:rgba(246,243,237,.24)}
+html[data-theme=dark] .manage-panel input,html[data-theme=dark] .manage-panel select,html[data-theme=dark] .manage-panel textarea{background:#f8f4eb;color:#082f4a}

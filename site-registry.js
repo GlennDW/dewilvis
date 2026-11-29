@@ -6,13 +6,19 @@ export const sites = [
   { id: "instagram", number: "04", name: "Instagram Saver", kicker: "Ideeën die blijven", description: "Je bewaarde Reels, samenvattingen en verslagen. Eén bibliotheek, met dezelfde login als Recipes.", href: "https://saver.dewilvis.be", status: "Nu geopend", state: "live", accent: "mint", requiresAuth: true, icon: "/ClearBG/DeWilVis-whale-blue.png" },
 ];
 
+// The public and signed-in menus share one ordering across the house.
 export const navigationItems = [
-  { name: "Home", label: "Welkom bij De WilVis", href: "/index.html", state: "live" },
-  { name: "Drankjes", label: "Zoek in de mobiele drankkaart", href: "https://drinks.dewilvis.be/", state: "live" },
-  { name: "Portfolio", label: "Logo, UI & UX design", href: "/portfolio/", state: "live" },
-  { name: "Lab", label: "Experimenten en prototypes", href: "/lab/", state: "live" },
-  { name: "Recipes", label: "Ontdek onze recepten", href: "https://recipes.dewilvis.be/", state: "live" },
-  { name: "Boodschappen", label: "Onze boodschappenlijst", href: "https://boodschappen.dewilvis.be/", state: "private" },
-  { name: "Instagram Saver", label: "Je bewaarde ideeën", href: "https://saver.dewilvis.be/", state: "private" },
-  { name: "Private", label: "Recepten, bewaarde ideeën en drankbeheer", href: "/private.html", state: "private" },
+  { name: "Home", href: "https://dewilvis.be/" },
+  { name: "Drankjes", href: "https://drinks.dewilvis.be/" },
+  { name: "Portfolio", href: "https://dewilvis.be/portfolio/" },
+  { name: "Recipes", href: "https://recipes.dewilvis.be/" },
+  { name: "Lab", href: "https://dewilvis.be/lab/" },
+  { name: "Private", href: "https://dewilvis.be/private.html" },
+];
+export const signedInNavigationItems = [
+  navigationItems[0],
+  { name: "Grocery list", href: "https://boodschappen.dewilvis.be/" },
+  navigationItems[3],
+  { name: "Instagram saver", href: "https://saver.dewilvis.be/" },
+  navigationItems[1], navigationItems[2], navigationItems[4], navigationItems[5],
 ];

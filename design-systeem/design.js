@@ -1,3 +1,4 @@
+import {applyAppearance, chooseAppearance} from '../appearance.js';
 const feedback = document.querySelector('.demo-feedback');
 document.querySelectorAll('.demo-action').forEach(button => {
   button.addEventListener('click', () => { feedback.textContent = `Je koos: ${(button.getAttribute('aria-label') || button.textContent).trim()}.`; });
@@ -28,7 +29,7 @@ nameInput.addEventListener('input', () => {
 });
 
 const houseMenu = document.querySelector('#house-menu');
-const menuOpeners = document.querySelectorAll('#open-house-menu, #open-menu-example');
+const menuOpeners = document.querySelectorAll('#open-menu-example');
 const closeHouseMenu = document.querySelector('#close-house-menu');
 let menuTrigger;
 menuOpeners.forEach(button => button.addEventListener('click', () => {
@@ -66,24 +67,12 @@ document.querySelector('.next-save').addEventListener('click', event => {
   }, 1200);
 });
 
-// De weergave geldt alleen voor deze designpagina.
-const themeKey = 'dewilvis-design-system-theme';
-const themeMedia = matchMedia('(prefers-color-scheme: dark)');
-let themeChoice = 'light';
-try { const saved = localStorage.getItem(themeKey); if (['light', 'dark', 'system'].includes(saved)) themeChoice = saved; } catch {}
-function applyTheme() {
-  const dark = themeChoice === 'system' ? themeMedia.matches : themeChoice === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  document.querySelectorAll('.brand img').forEach(img => { img.src = dark ? '../ClearBG/DeWilVis-whale-white.png' : '../ClearBG/DeWilVis-whale-blue.png'; });
-  document.querySelectorAll('[data-theme-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.themeChoice === themeChoice)));
-}
-document.querySelectorAll('[data-theme-choice]').forEach(button => button.addEventListener('click', () => {
-  themeChoice = button.dataset.themeChoice;
-  try { localStorage.setItem(themeKey, themeChoice); } catch {}
-  applyTheme();
-}));
-themeMedia.addEventListener('change', () => { if (themeChoice === 'system') applyTheme(); });
-applyTheme();
+// The demo uses the same preference as the rest of the house.
+houseMenu.addEventListener('click', event => {
+  const button = event.target.closest('[data-theme-choice]');
+  if (button) chooseAppearance(button.dataset.themeChoice);
+});
+applyAppearance();
 document.querySelectorAll('.context-option').forEach(button => button.addEventListener('click', () => {
   const recipes = button.dataset.context === 'recipes';
   document.querySelector('.home-utility').hidden = recipes;

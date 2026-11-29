@@ -2,7 +2,7 @@ const json = (data, status = 200) => Response.json(data, { status });
 const fail = (message, status = 400) => { throw Object.assign(new Error(message), { status }); };
 // Workers Assets canonicalizes standalone HTML files to extensionless URLs.
 // Both spellings must reach Assets, including the destination of its redirects.
-const publicAssets = new Set(['/private', '/private.html', '/private.js', '/drinks', '/drinks.html', '/app.js', '/site-registry.js', '/styles.css', '/DeWilVis-drinks.png', '/favicon.ico', '/ClearBG/DeWilVis-whale-blue.png', '/ClearBG/DeWilVis-whale-white.png', '/manage/', '/manage/index.html', '/manage/manage.js', '/manage/manage.css']);
+const publicAssets = new Set(['/private', '/private.html', '/private.js', '/drinks', '/drinks.html', '/app.js', '/appearance.js', '/appearance-ui.js', '/site-registry.js', '/styles.css', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/DeWilVis-drinks.png', '/favicon.ico', '/ClearBG/DeWilVis-whale-blue.png', '/ClearBG/DeWilVis-whale-white.png', '/manage/', '/manage/index.html', '/manage/manage.js', '/manage/manage.css']);
 const websiteOrigins = ['https://dewilvis.be', 'https://www.dewilvis.be'];
 const authPaths = new Set(['/api/login', '/api/me', '/api/logout']);
 const authOriginAllowed = (origin, env) => origin === env.APP_ORIGIN || websiteOrigins.includes(origin);

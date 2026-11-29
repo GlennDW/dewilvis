@@ -13,6 +13,7 @@ function message(text, error = false) {
 }
 function showSession(value) {
   session = value;
+  window.dispatchEvent(new Event("dewilvis-session-change"));
   form.hidden = Boolean(session);
   signedIn.hidden = !session;
   title.textContent = session ? `Welkom, ${session.user === 'glenn' ? 'Glenn' : 'Karen'}.` : 'Meld je aan.';
